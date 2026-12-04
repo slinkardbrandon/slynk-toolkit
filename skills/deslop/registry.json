@@ -1,0 +1,217 @@
+{
+  "languages": {
+    "ts": {
+      "markers": ["tsconfig.json"],
+      "extensions": [".ts", ".tsx", ".mts", ".cts"],
+      "categories": {
+        "dead": [["knip"]],
+        "duplicate": [["jscpd"]],
+        "size": [["lizard"], ["filesize"]],
+        "structure": [["depcruise"], ["junk"]]
+      }
+    },
+    "py": {
+      "markers": ["pyproject.toml", "setup.py", "setup.cfg"],
+      "extensions": [".py"],
+      "categories": {
+        "dead": [["deadcode", "vulture"], ["ruff"]],
+        "duplicate": [["jscpd"]],
+        "size": [["lizard"], ["filesize"]],
+        "structure": [["junk"]]
+      }
+    },
+    "lua": {
+      "markers": [".luarc.json", "selene.toml", "*.rockspec"],
+      "extensions": [".lua"],
+      "categories": {
+        "dead": [["selene"], ["luals"], ["lua-refs"]],
+        "duplicate": [["jscpd"]],
+        "size": [["lizard"], ["filesize"]],
+        "structure": [["junk"]]
+      }
+    }
+  },
+  "tools": {
+    "knip": {
+      "version": "6.49.0",
+      "install": { "method": "npm", "package": "knip" },
+      "local": ["node_modules/.bin/knip"],
+      "bin": "knip",
+      "args": ["--reporter", "json"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "knip",
+      "confidence": "high"
+    },
+    "jscpd": {
+      "version": "5.4.3",
+      "install": { "method": "npm", "package": "jscpd" },
+      "local": ["node_modules/.bin/jscpd"],
+      "bin": "jscpd",
+      "args": [
+        "--reporters",
+        "sarif",
+        "--output",
+        "{tmp}/jscpd",
+        "--min-lines",
+        "5",
+        "--min-tokens",
+        "50",
+        "{repo}"
+      ],
+      "output": { "file": "{tmp}/jscpd/jscpd-report.sarif" },
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "sarif",
+      "confidence": "high"
+    },
+    "depcruise": {
+      "version": "18.9.0",
+      "install": { "method": "npm", "package": "dependency-cruiser", "with": ["typescript@5.9.3"] },
+      "local": ["node_modules/.bin/depcruise"],
+      "bin": "depcruise",
+      "args": ["--no-config", "--exclude", "(^|/)node_modules/", "--output-type", "json", "{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "depcruise-json",
+      "confidence": "high"
+    },
+    "lizard": {
+      "version": "1.26.1",
+      "install": { "method": "pipx-or-uv", "package": "lizard" },
+      "local": [".venv/bin/lizard"],
+      "bin": "lizard",
+      "args": ["--csv", "-x", "*/node_modules/*", "-x", "*/.venv/*", "{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "lizard-csv",
+      "confidence": "high"
+    },
+    "deadcode": {
+      "version": "2.7.0",
+      "install": { "method": "pipx-or-uv", "package": "deadcode" },
+      "local": [".venv/bin/deadcode"],
+      "bin": "deadcode",
+      "args": ["--dry", "{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "deadcode-text",
+      "confidence": "high"
+    },
+    "vulture": {
+      "version": "2.16",
+      "install": { "method": "pipx-or-uv", "package": "vulture" },
+      "local": [".venv/bin/vulture"],
+      "bin": "vulture",
+      "args": ["{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 3],
+      "timeout_s": 120,
+      "format": "vulture-text",
+      "confidence": "high"
+    },
+    "ruff": {
+      "version": "0.17.6",
+      "install": { "method": "pipx-or-uv", "package": "ruff" },
+      "local": [".venv/bin/ruff"],
+      "bin": "ruff",
+      "args": ["check", "--select", "F401,F841", "--output-format", "json", "{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "ruff-json",
+      "confidence": "high"
+    },
+    "selene": {
+      "version": "0.33.0",
+      "install": {
+        "method": "release",
+        "assets": {
+          "linux-x64": {
+            "url": "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip",
+            "sha256": "713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168",
+            "archive": "zip",
+            "bin_path": "selene"
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-macos.zip",
+            "sha256": "f320eede54718c3c64239c435aedbecf26bd76fc9841cd5fd5b77622057ac37d",
+            "archive": "zip",
+            "bin_path": "selene"
+          },
+          "win32-x64": {
+            "url": "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-windows.zip",
+            "sha256": "6f8f04a0958bc2a68ba7c2498db38395f31621c871d9a39a34d3d864e6b12795",
+            "archive": "zip",
+            "bin_path": "selene.exe"
+          }
+        }
+      },
+      "bin": "selene",
+      "args": ["--display-style=json2", "{repo}"],
+      "output": "stdout",
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "selene-json2",
+      "confidence": "high"
+    },
+    "luals": {
+      "version": "3.19.2",
+      "install": {
+        "method": "release",
+        "assets": {
+          "linux-x64": {
+            "url": "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-x64.tar.gz",
+            "sha256": "93ad326b10f6c00911dd8c450fa098332dbd8f9f45d1052f5636a2d54479b947",
+            "archive": "tar.gz",
+            "bin_path": "bin/lua-language-server"
+          },
+          "linux-arm64": {
+            "url": "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-arm64.tar.gz",
+            "sha256": "17b8e401a874440adeb649e5024c364f2bb9d15156c74a40e56d1ae9a1b2e4f2",
+            "archive": "tar.gz",
+            "bin_path": "bin/lua-language-server"
+          },
+          "darwin-x64": {
+            "url": "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-darwin-x64.tar.gz",
+            "sha256": "6f2174ece5ec63bcd9d5b22b2c902445c1cd9045fafe48c62602448ebf4c09cc",
+            "archive": "tar.gz",
+            "bin_path": "bin/lua-language-server"
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-darwin-arm64.tar.gz",
+            "sha256": "79149584320a23bd5fcd5bc31f47a1975acd8a4560a0e89036bb1016fa61687f",
+            "archive": "tar.gz",
+            "bin_path": "bin/lua-language-server"
+          },
+          "win32-x64": {
+            "url": "https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-win32-x64.zip",
+            "sha256": "4a3dc851b3b31e7b75a23f645d1ba4a2137579a55f5fa4edbb17a3e2a6254044",
+            "archive": "zip",
+            "bin_path": "bin/lua-language-server.exe"
+          }
+        }
+      },
+      "bin": "lua-language-server",
+      "args": [
+        "--check={repo}",
+        "--checklevel=Hint",
+        "--check_format=json",
+        "--check_out_path={tmp}/luals/check.json",
+        "--logpath={tmp}/luals"
+      ],
+      "output": { "file": "{tmp}/luals/check.json" },
+      "ok_exit": [0, 1],
+      "timeout_s": 120,
+      "format": "luals-check",
+      "confidence": "low"
+    },
+    "lua-refs": { "install": { "method": "builtin" }, "format": "builtin", "confidence": "low" },
+    "junk": { "install": { "method": "builtin" }, "format": "builtin", "confidence": "high" },
+    "filesize": { "install": { "method": "builtin" }, "format": "builtin", "confidence": "high" }
+  }
+}

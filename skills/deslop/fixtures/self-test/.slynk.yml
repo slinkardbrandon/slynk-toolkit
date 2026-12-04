@@ -1,0 +1,4 @@
+deslop:
+  method_lines: 5
+  file_floor: 20
+  junk_min_files: 2

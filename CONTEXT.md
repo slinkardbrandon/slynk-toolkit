@@ -35,12 +35,23 @@ A single folder with one `SKILL.md` (+ optional dependency-free `.mjs` helpers).
 distribution. Works identically across supported agents.
 _Avoid_: "command" -- these are skills, not slash-only commands, though agents may surface them as both.
 
-**Seed** (`/brainstorm`):
-The structured brainstorm output `/spec` consumes as input. On approval brainstorm defaults to
-continuing into `/spec` inline; the seed is the paste-ready fallback for a fresh session. Fixed
-sections: chosen direction, approaches considered, research findings, new terms. Not durable, never
-written to disk.
-_Avoid_: "the spec" -- the seed is `/spec`'s input, not its output.
+**Seed**:
+Paste-ready input another skill produces for `slynk-spec`. On approval the producer defaults to
+continuing into `slynk-spec` inline; the seed is the paste-ready fallback for a fresh session. Not
+durable, never written to disk. Fixed sections per producer: brainstorm's are chosen direction,
+approaches considered, research findings, new terms; deslop's are chosen groups, findings, proposed
+moves, not checked, constraints.
+_Avoid_: "the spec" -- the seed is `slynk-spec`'s input, not its output.
+
+**Slop** (`/deslop`):
+Structural debt typical of agent-written code: dead code, duplicates, outlier-size units,
+junk-drawer folders. What `slynk-deslop` audits.
+_Avoid_: style nits (comment tone, `any` casts) -- those aren't slop here.
+
+**Registry** (`/deslop`):
+`skills/deslop/registry.json`: language -> detector chains -> each tool's pinned install, invoke,
+and output format. Adding a language is a registry edit; new code only for a new output format.
+_Avoid_: hardcoding a detector in a helper.
 
 **The gate** (`/brainstorm`):
 The in-skill rule blocking code or `/spec` handoff until the idea is shaped (2-3 approaches + a

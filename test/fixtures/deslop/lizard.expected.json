@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1ac952ad1fca",
+    "category": "size",
+    "kind": "long-method",
+    "lang": "lua",
+    "detector": "lizard",
+    "file": "luamod/big.lua",
+    "line": 3,
+    "symbol": "M.big",
+    "lines": 8,
+    "related": [],
+    "confidence": "high",
+    "message": "32 NLOC (limit 24)"
+  },
+  {
+    "id": "1ccc4b1e575e",
+    "category": "size",
+    "kind": "long-method",
+    "lang": "py",
+    "detector": "lizard",
+    "file": "pyapp/big.py",
+    "line": 1,
+    "symbol": "big",
+    "lines": 7,
+    "related": [],
+    "confidence": "high",
+    "message": "31 NLOC (limit 24)"
+  },
+  {
+    "id": "3318a390beae",
+    "category": "size",
+    "kind": "long-method",
+    "lang": "ts",
+    "detector": "lizard",
+    "file": "src/big.ts",
+    "line": 1,
+    "symbol": "big",
+    "lines": 8,
+    "related": [],
+    "confidence": "high",
+    "message": "32 NLOC (limit 24)"
+  }
+]

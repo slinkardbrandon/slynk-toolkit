@@ -1,0 +1,21 @@
+[
+  {
+    "id": "97ceff05a2a3",
+    "category": "structure",
+    "kind": "cycle",
+    "lang": "ts",
+    "detector": "depcruise",
+    "file": "src/cycle-a.ts",
+    "line": null,
+    "symbol": null,
+    "lines": 0,
+    "related": [
+      {
+        "file": "src/cycle-b.ts",
+        "line": null
+      }
+    ],
+    "confidence": "high",
+    "message": "import cycle: src/cycle-a.ts -> src/cycle-b.ts"
+  }
+]

@@ -17,6 +17,9 @@ drift:
     - path: docs/DECISIONS.md
       sources: ["packages/", "services/"]
       recency_only: true
+deslop:
+  method_lines: 30
+  exclude: [vendor/, "src/generated/"]
 ```
 
 ## `spec:` (`slynk-spec`, `slynk-spec-review`)
@@ -49,6 +52,20 @@ Each `docs` entry:
 
 Config errors (exit 2): `claims` and `recency_only` together, absolute or `..` pathspecs,
 non-https `notify`, unknown claim class.
+
+## `deslop:` (`slynk-deslop`)
+
+Scalars and inline lists only. Every key is optional.
+
+| Key              | Default | Meaning                                                      |
+| ---------------- | ------- | ------------------------------------------------------------ |
+| `method_lines`   | 24      | Long-method threshold: NLOC above this is flagged            |
+| `file_floor`     | 400     | Minimum LOC for a file outlier (also must beat the lang p95) |
+| `junk_min_files` | 6       | Direct child files before a junk drawer is flagged           |
+| `pr_line_cap`    | 400     | Per-PR changed-line cap written into the seed's constraints  |
+| `exclude`        | `[]`    | Repo-relative git pathspecs whose findings are dropped       |
+
+Config errors (exit 2): unknown keys, non-positive-integer thresholds, absolute or `..` excludes.
 
 ## Parser limits
 

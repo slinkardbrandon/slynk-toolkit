@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "artifacts": [
+        {
+          "location": {
+            "uri": "luamod/clone_one.lua",
+            "uriBaseId": "%SRCROOT%"
+          }
+        },
+        {
+          "location": {
+            "uri": "luamod/clone_two.lua",
+            "uriBaseId": "%SRCROOT%"
+          }
+        },
+        {
+          "location": {
+            "uri": "pyapp/clone_one.py",
+            "uriBaseId": "%SRCROOT%"
+          }
+        },
+        {
+          "location": {
+            "uri": "pyapp/clone_two.py",
+            "uriBaseId": "%SRCROOT%"
+          }
+        },
+        {
+          "location": {
+            "uri": "src/clone-one.ts",
+            "uriBaseId": "%SRCROOT%"
+          }
+        },
+        {
+          "location": {
+            "uri": "src/clone-two.ts",
+            "uriBaseId": "%SRCROOT%"
+          }
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "file:///repo/"
+        }
+      },
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0,
+                  "uri": "luamod/clone_one.lua",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 9,
+                  "endLine": 17,
+                  "startColumn": 17,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Duplicated code block (57 tokens), duplicated at [luamod/clone_two.lua:3](0)"
+          },
+          "partialFingerprints": {
+            "jscpdCloneHash/v1": "b3880dd4651897c3"
+          },
+          "properties": {
+            "clone_hash": "b3880dd4651897c3",
+            "token_count": 57
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "Duplicated at luamod/clone_two.lua:3"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 1,
+                  "uri": "luamod/clone_two.lua",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 9,
+                  "endLine": 17,
+                  "startColumn": 16,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "ruleId": "jscpd/duplicate-code"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 2,
+                  "uri": "pyapp/clone_one.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 13,
+                  "startColumn": 10,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Duplicated code block (78 tokens), duplicated at [pyapp/clone_two.py:1](0)"
+          },
+          "partialFingerprints": {
+            "jscpdCloneHash/v1": "6fcdcbf343427e01"
+          },
+          "properties": {
+            "clone_hash": "6fcdcbf343427e01",
+            "token_count": 78
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "Duplicated at pyapp/clone_two.py:1"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 3,
+                  "uri": "pyapp/clone_two.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 13,
+                  "startColumn": 9,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "ruleId": "jscpd/duplicate-code"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 4,
+                  "uri": "src/clone-one.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 13,
+                  "startColumn": 22,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Duplicated code block (67 tokens), duplicated at [src/clone-two.ts:1](0)"
+          },
+          "partialFingerprints": {
+            "jscpdCloneHash/v1": "15ffd34524ad39c9"
+          },
+          "properties": {
+            "clone_hash": "15ffd34524ad39c9",
+            "token_count": 67
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "Duplicated at src/clone-two.ts:1"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 5,
+                  "uri": "src/clone-two.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 13,
+                  "startColumn": 21,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "ruleId": "jscpd/duplicate-code"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/kucherenko/jscpd/",
+          "name": "jscpd",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Duplicate sections of code increase the risk of development errors, especially if fixes are made to one code block but not the other. Duplicates that share the same abstractions should be refactored into reusable helper methods as an application of the Don't Repeat Yourself principle."
+              },
+              "helpUri": "https://github.com/kucherenko/jscpd/",
+              "id": "jscpd/duplicate-code",
+              "name": "jscpd/duplicate-code",
+              "properties": {
+                "problem.severity": "warning",
+                "tags": ["quality"]
+              },
+              "shortDescription": {
+                "text": "Duplicated code detected"
+              }
+            }
+          ],
+          "version": "5.4.3"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "223b15117385",
+    "category": "dead",
+    "kind": "unused-local",
+    "lang": "py",
+    "detector": "ruff",
+    "file": "pyapp/main.py",
+    "line": 1,
+    "symbol": "os",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "F401 `os` imported but unused"
+  },
+  {
+    "id": "b41c6166e0c5",
+    "category": "dead",
+    "kind": "unused-local",
+    "lang": "py",
+    "detector": "ruff",
+    "file": "pyapp/main.py",
+    "line": 10,
+    "symbol": "leftover",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "F841 Local variable `leftover` is assigned to but never used"
+  }
+]

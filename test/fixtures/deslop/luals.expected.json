@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fa4c91c87204",
+    "category": "dead",
+    "kind": "unused-local",
+    "lang": "lua",
+    "detector": "luals",
+    "file": "luamod/init.lua",
+    "line": 7,
+    "symbol": "stale",
+    "lines": 1,
+    "related": [],
+    "confidence": "low",
+    "message": "Unused local `stale`."
+  }
+]
