@@ -395,6 +395,7 @@ describe("tl;dr", () => {
           "py:dead": { status: "not-checked", hints: ["pipx install deadcode==2.7.0"] },
           "lua:size": { status: "not-checked", hints: ["no lizard"] },
           "ts:dead": { status: "checked", hints: [] },
+          "ts:size": { status: "partial", hints: ["no lizard"] },
         },
       }),
     );
@@ -404,6 +405,7 @@ describe("tl;dr", () => {
       "3. Structure: 1 cycle, 2 orphans, 1 move proposal",
       "Not checked: py dead code (pipx install deadcode==2.7.0)",
       "Not checked: lua size (no lizard)",
+      "Partly checked: ts size (no lizard)",
     ]);
     expect(renderTldr(makeAudit())).toEqual(["Clean: no slop found by knip, junk."]);
   });

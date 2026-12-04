@@ -67,8 +67,8 @@ node "{{SLYNK_DIR}}/deslop-audit.mjs" run
 ```
 
 Returns `{ path, detectors, coverage, counts }` and writes the audit file. Name every
-`coverage` entry with `status: "not-checked"` and its hint: an unchecked category is never
-reported as clean.
+`coverage` entry with `status: "not-checked"` or `"partial"` and its hint: an unchecked or
+partly checked category is never reported as clean.
 
 ## Step 3 -- Triage
 

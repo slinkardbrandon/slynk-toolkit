@@ -123,6 +123,17 @@ describe("detect", () => {
   });
 });
 
+describe("detect chains", () => {
+  it("stops each chain at its first resolved tool", () => {
+    const repo = makeRepo({ "pyproject.toml": "" });
+    executable(join(pathDir, "deadcode"));
+    const keys = detect(repo)
+      .tools.filter((entry) => entry.lang === "py" && entry.category === "dead")
+      .map((entry) => `${entry.key}:${entry.status}`);
+    expect(keys).toEqual(["deadcode:resolved", "ruff:skipped"]);
+  });
+});
+
 describe("resolve", () => {
   it("prefers node_modules/.bin/knip over <root>/npm/node_modules/.bin/knip over PATH", () => {
     const repo = makeRepo({ "tsconfig.json": "{}" });
@@ -194,6 +205,21 @@ describe("planProvision", () => {
     for (const spy of Object.values(childProcess)) {
       if (vi.isMockFunction(spy)) expect(spy).not.toHaveBeenCalled();
     }
+  });
+
+  it("plans nothing for a chain whose first tool already resolves", () => {
+    const repo = makeRepo({ "pyproject.toml": "" });
+    executable(join(pathDir, "uv"));
+    executable(join(pathDir, "deadcode"));
+    executable(join(pathDir, "ruff"));
+    executable(join(pathDir, "lizard"));
+    executable(join(pathDir, "npm"));
+    executable(join(pathDir, "jscpd"));
+
+    const result = planProvision(["py"], repo);
+
+    expect(result.plan.map((entry) => entry.key)).not.toContain("vulture");
+    expect(result.plan).toEqual([]);
   });
 
   it("puts a chain with no available method in skipped", () => {
@@ -392,7 +418,10 @@ describe("fallback chains", () => {
     });
     expect(result.detectors.vulture).toMatchObject({ status: "ok" });
     expect(result.detectors.ruff).toMatchObject({ status: "skipped" });
-    expect(result.coverage["py:dead"]).toEqual({ status: "checked", hints: [] });
+    expect(result.coverage["py:dead"]).toEqual({
+      status: "partial",
+      hints: [result.detectors.ruff.hint],
+    });
     expect(result.counts.dead).toBe(1);
   });
 });

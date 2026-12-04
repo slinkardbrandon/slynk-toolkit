@@ -893,25 +893,32 @@ export function runAudit(repo, registry = loadRegistry()) {
     chainRuns.push({ lang, category, chain, runner });
   }
 
-  const coverage = {};
+  // Each chain checks a different slice of its category (lizard: methods, filesize: files),
+  // so a category is `checked` only when every chain ran ok; some ok is `partial`.
+  const tally = {};
   for (const { lang, category, chain, runner } of chainRuns) {
     const id = `${lang}:${category}`;
-    coverage[id] ??= { status: "not-checked", hints: [] };
+    tally[id] ??= { ok: 0, total: 0, hints: [] };
+    tally[id].total += 1;
     if (runner && detectors[runner].status === "ok") {
-      coverage[id] = { status: "checked", hints: [] };
+      tally[id].ok += 1;
       continue;
     }
-    if (coverage[id].status === "checked") continue;
     for (const key of chain) {
       const status = detectors[key]?.status;
       if (
         (status === "skipped" || status === "error") &&
         detectors[key].hint &&
-        !coverage[id].hints.includes(detectors[key].hint)
+        !tally[id].hints.includes(detectors[key].hint)
       ) {
-        coverage[id].hints.push(detectors[key].hint);
+        tally[id].hints.push(detectors[key].hint);
       }
     }
+  }
+  const coverage = {};
+  for (const [id, { ok, total, hints }] of Object.entries(tally)) {
+    const gap = { status: ok > 0 ? "partial" : "not-checked", hints };
+    coverage[id] = ok === total ? { status: "checked", hints: [] } : gap;
   }
 
   const byId = new Map();
@@ -1037,10 +1044,15 @@ function categoryLine(category, items, proposals) {
 
 function notChecked(audit, categories = CATEGORIES) {
   return Object.entries(audit.coverage ?? {})
-    .filter(([, entry]) => entry.status === "not-checked")
+    .filter(([, entry]) => entry.status === "not-checked" || entry.status === "partial")
     .map(([id, entry]) => {
       const [lang, category] = id.split(":");
-      return { lang, category, hint: entry.hints?.[0] ?? "no detector available" };
+      return {
+        lang,
+        category,
+        partial: entry.status === "partial",
+        hint: entry.hints?.[0] ?? "no detector available",
+      };
     })
     .filter((entry) => categories.includes(entry.category));
 }
@@ -1055,8 +1067,10 @@ export function renderTldr(audit) {
     lines.push(`${lines.length + 1}. ${categoryLine(category, group, proposals)}`);
   }
   const unchecked = notChecked(audit);
-  for (const { lang, category, hint } of unchecked) {
-    lines.push(`Not checked: ${lang} ${LABELS[category]} (${hint})`);
+  for (const { lang, category, partial, hint } of unchecked) {
+    lines.push(
+      `${partial ? "Partly checked" : "Not checked"}: ${lang} ${LABELS[category]} (${hint})`,
+    );
   }
   if (lines.length === 0) {
     const ok = Object.entries(audit.detectors ?? {})
@@ -1104,7 +1118,9 @@ export function renderSeed(audit, groups) {
   const unchecked = notChecked(audit, chosen);
   if (unchecked.length > 0) {
     out.push("", "## Not checked");
-    for (const { lang, category, hint } of unchecked) out.push(`- ${lang} ${category}: ${hint}`);
+    for (const { lang, category, partial, hint } of unchecked) {
+      out.push(`- ${lang} ${category}${partial ? " (partly)" : ""}: ${hint}`);
+    }
   }
   const located = (audit.path_located ?? []).join(", ") || "none detected";
   out.push(

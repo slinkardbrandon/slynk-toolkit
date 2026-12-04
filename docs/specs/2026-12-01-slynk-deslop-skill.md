@@ -16,7 +16,7 @@
 - **Language support is a data registry.** Adding a language is a `registry.json` edit; new code only for an output format with no normalizer.
 - **SARIF is the preferred tool output.** One SARIF normalizer covers most future tools.
 - **Detectors provision lazily per detected language.** One confirmation, pinned versions, toolkit tools dir. Helpers stay dependency-free glue.
-- **Never reported clean when not checked.** A language+category with no `ok` tool shows as "Not checked" in the audit, tl;dr, and seed.
+- **Never reported clean when not checked.** A language+category with no `ok` tool shows as "Not checked"; one where only some chains ran shows as "Partly checked". Both appear in the audit, tl;dr, and seed.
 - **Size flags outliers only.** Methods over `method_lines`; files over `max(file_floor, p95)`. No folder caps (no evidence).
 - **Structure proposals are model judgment, helper-validated.** `validate-move` rejects any move from or into a path-located location.
 - **tl;dr first, detail on request.** One line per non-empty category (1-4), plus "Not checked" lines.
@@ -179,7 +179,7 @@
 | `skipped`  | unresolved, and nothing later in its chain ran                       |
 | `error`    | spawn failure, exit not in `ok_exit`, timeout, or unparseable output |
 
-`coverage` is keyed `<lang>:<category>`: `checked` if any of its chains has an `ok` tool, else `not-checked` with the hints of its `skipped`/`error` tools.
+`coverage` is keyed `<lang>:<category>`: `checked` if every chain has an `ok` tool, `partial` if some do, else `not-checked`. `partial` and `not-checked` carry the hints of their `skipped`/`error` tools. Each chain covers a different slice (lizard: methods, filesize: files), so one ok chain isn't full coverage.
 
 ### Audit file
 
@@ -237,7 +237,7 @@ Not checked: py dead code (pipx install deadcode==2.7.0)
 ```
 
 - One numbered line per non-empty category, in category order; counts by `kind`, zero kinds omitted.
-- One `Not checked:` line per `not-checked` coverage entry: `<lang> <label> (<hint>)`, labels `dead code`, `duplicates`, `size`, `structure`.
+- One `Not checked:` line per `not-checked` coverage entry and one `Partly checked:` line per `partial` entry: `<lang> <label> (<hint>)`, labels `dead code`, `duplicates`, `size`, `structure`.
 - No findings and nothing not-checked: `Clean: no slop found by <ok tool keys>.`
 
 ## Detection rules
@@ -395,7 +395,7 @@ Found while building against the real tools. Each is pinned by a test or fixture
 | `run` drops findings on untracked files (junk drawers exempt)                                                                                       | tools scan the work tree; `node_modules`/venvs aren't the repo                                                   |
 | Junk `related`: relative specifiers resolve against the importer dir; a module matches when its path equals the specifier or ends in `/<specifier>` | the literal "string ends in module path" rule never matches `./utils/x` or Lua `require("foo.bar")` under `lua/` |
 | Findings dedupe by `id` across detectors (first chain wins)                                                                                         | ruff/deadcode and selene/luals report the same unused locals                                                     |
-| `detect` statuses: `resolved` / `fallback` / `skipped`                                                                                              | `ok`/`error` describe a run; nothing runs in `detect`                                                            |
+| `detect` statuses: `resolved` / `fallback` / `skipped`; a chain stops at its first resolved tool                                                    | `ok`/`error` describe a run; nothing runs in `detect`                                                            |
 | A resolved tool after its chain's runner is omitted from `detectors`                                                                                | it neither ran nor was needed                                                                                    |
 | `--self-test` prints `Self-test SKIPPED` (exit 0) when a fixture detector is unresolved; SKILL re-runs it after provisioning                        | Step 0 precedes provisioning on a first run                                                                      |
 | Audit stores the normalized `config`                                                                                                                | the seed needs `pr_line_cap`                                                                                     |

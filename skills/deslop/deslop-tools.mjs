@@ -216,11 +216,12 @@ export function detect(repo, registry = loadRegistry()) {
       if (resolution.resolved) {
         entry.status = "resolved";
         if (resolution.path) entry.path = resolution.path;
-      } else {
-        const later = chain.slice(index + 1).some((next) => lookup(next).resolved);
-        entry.status = later ? "fallback" : "skipped";
-        entry.hint = resolution.hint;
+        result.push(entry);
+        break; // tools after the runner neither run nor need installing
       }
+      const later = chain.slice(index + 1).some((next) => lookup(next).resolved);
+      entry.status = later ? "fallback" : "skipped";
+      entry.hint = resolution.hint;
       result.push(entry);
     }
   }
@@ -255,9 +256,8 @@ export function planProvision(langs, repo, registry = loadRegistry()) {
   const skipped = new Map();
   for (const { chain } of chainsFor(langs, registry)) {
     const resolutions = chain.map((key) => [key, resolve(key, repo, registry)]);
-    const pick = resolutions.find(
-      ([key, resolution]) => !resolution.resolved && methodAvailable(registry.tools[key]),
-    );
+    if (resolutions.some(([, resolution]) => resolution.resolved)) continue;
+    const pick = resolutions.find(([key]) => methodAvailable(registry.tools[key]));
     if (pick) {
       const [key] = pick;
       const tool = registry.tools[key];
@@ -269,7 +269,6 @@ export function planProvision(langs, repo, registry = loadRegistry()) {
       });
       continue;
     }
-    if (resolutions.some(([, resolution]) => resolution.resolved)) continue;
     const [key, resolution] = resolutions[0];
     skipped.set(key, { key, hint: resolution.hint });
   }
