@@ -1,0 +1,58 @@
+{
+  "issues": [
+    {
+      "file": "src/lonely.ts",
+      "binaries": [],
+      "catalog": [],
+      "catalogReferences": [],
+      "dependencies": [],
+      "devDependencies": [],
+      "duplicates": [],
+      "enumMembers": [],
+      "exports": [],
+      "files": [{ "name": "src/lonely.ts" }],
+      "namespaceMembers": [],
+      "optionalPeerDependencies": [],
+      "subpaths": [],
+      "types": [],
+      "unlisted": [],
+      "unresolved": []
+    },
+    {
+      "file": "src/utils/strings.ts",
+      "binaries": [],
+      "catalog": [],
+      "catalogReferences": [],
+      "dependencies": [],
+      "devDependencies": [],
+      "duplicates": [],
+      "enumMembers": [],
+      "exports": [{ "name": "forgotten", "line": 5, "col": 17, "pos": 88 }],
+      "files": [],
+      "namespaceMembers": [],
+      "optionalPeerDependencies": [],
+      "subpaths": [],
+      "types": [],
+      "unlisted": [],
+      "unresolved": []
+    },
+    {
+      "file": "src/utils/dates.ts",
+      "binaries": [],
+      "catalog": [],
+      "catalogReferences": [],
+      "dependencies": [],
+      "devDependencies": [],
+      "duplicates": [],
+      "enumMembers": [],
+      "exports": [],
+      "files": [],
+      "namespaceMembers": [],
+      "optionalPeerDependencies": [],
+      "subpaths": [],
+      "types": [{ "name": "Unused", "line": 4, "col": 13, "pos": 78 }],
+      "unlisted": [],
+      "unresolved": []
+    }
+  ]
+}

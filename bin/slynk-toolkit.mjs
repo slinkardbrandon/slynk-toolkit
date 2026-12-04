@@ -17,6 +17,7 @@ import { dirname, join } from "node:path";
 import { createInterface } from "node:readline/promises";
 
 import { install, uninstall, resolveRuntimes, listSkills, PREFIX } from "../lib/installer.mjs";
+import { removeToolsRoot, toolsRoot } from "../skills/deslop/deslop-tools.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS_SOURCE = join(HERE, "..", "skills");
@@ -88,6 +89,8 @@ function run(selectedMode) {
       `\nRemoved ${result.removed} slynk-* skill(s) and the bootstrap nudge across ` +
         `${runtimes.length} runtime(s).`,
     );
+    // deslop's detector installs; removed only when slynk's owner mark is present.
+    if (removeToolsRoot()) console.log(`Removed deslop tools dir ${toolsRoot()}.`);
     return;
   }
 

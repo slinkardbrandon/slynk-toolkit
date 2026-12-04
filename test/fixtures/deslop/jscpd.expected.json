@@ -1,0 +1,59 @@
+[
+  {
+    "id": "e2f900f51e2a",
+    "category": "duplicate",
+    "kind": "clone",
+    "lang": "lua",
+    "detector": "jscpd",
+    "file": "luamod/clone_one.lua",
+    "line": 3,
+    "symbol": null,
+    "lines": 15,
+    "related": [
+      {
+        "file": "luamod/clone_two.lua",
+        "line": 3
+      }
+    ],
+    "confidence": "high",
+    "message": "duplicated at luamod/clone_two.lua:3"
+  },
+  {
+    "id": "2f7e1e12bb8a",
+    "category": "duplicate",
+    "kind": "clone",
+    "lang": "py",
+    "detector": "jscpd",
+    "file": "pyapp/clone_one.py",
+    "line": 1,
+    "symbol": null,
+    "lines": 13,
+    "related": [
+      {
+        "file": "pyapp/clone_two.py",
+        "line": 1
+      }
+    ],
+    "confidence": "high",
+    "message": "duplicated at pyapp/clone_two.py:1"
+  },
+  {
+    "id": "d91a1d6d7ff9",
+    "category": "duplicate",
+    "kind": "clone",
+    "lang": "ts",
+    "detector": "jscpd",
+    "file": "src/clone-one.ts",
+    "line": 1,
+    "symbol": null,
+    "lines": 13,
+    "related": [
+      {
+        "file": "src/clone-two.ts",
+        "line": 1
+      }
+    ],
+    "confidence": "high",
+    "message": "duplicated at src/clone-two.ts:1"
+  }
+]

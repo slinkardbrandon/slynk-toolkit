@@ -1,0 +1,30 @@
+/repo/pyapp/helpers/text.py:5:0: [91mDC02[0m Function `[1mforgotten[0m` is never used
+/repo/pyapp/main.py:1:7: [91mDC07[0m Import `[1mos[0m` is never used
+/repo/pyapp/main.py:10:4: [91mDC01[0m Variable `[1mleftover[0m` is never used
+
+[31m--- /repo/pyapp/helpers/text.py[0m
+[32m+++ /repo/pyapp/helpers/text.py[0m
+@@ -1,6 +1,2 @@
+ def greet(name):
+     return f"hi {name}"
+[31m-[0m
+[31m-[0m
+[31m-def forgotten():[0m
+[31m-    return 42[0m
+
+[31m--- /repo/pyapp/main.py[0m
+[32m+++ /repo/pyapp/main.py[0m
+@@ -1,4 +1,3 @@
+[31m-import os[0m
+ from pyapp.helpers.text import greet
+ from pyapp.helpers.dates import fmt
+ from pyapp.clone_one import alpha
+@@ -7,7 +6,6 @@
+ 
+ 
+ def main():
+[31m-    leftover = 3[0m
+     print(greet(fmt(1)), alpha([1]), beta([2]), big(3))
+ 
+ 
+

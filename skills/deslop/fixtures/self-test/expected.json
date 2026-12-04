@@ -1,0 +1,152 @@
+[
+  {
+    "detector": "lua-refs",
+    "kind": "unused-export",
+    "file": "luamod/helpers/strings.lua",
+    "symbol": "M.forgotten"
+  },
+  {
+    "detector": "selene",
+    "kind": "unused-local",
+    "file": "luamod/init.lua",
+    "symbol": "stale"
+  },
+  {
+    "detector": "deadcode",
+    "kind": "unused-export",
+    "file": "pyapp/helpers/text.py",
+    "symbol": "forgotten"
+  },
+  {
+    "detector": "deadcode",
+    "kind": "unused-local",
+    "file": "pyapp/main.py",
+    "symbol": "os"
+  },
+  {
+    "detector": "deadcode",
+    "kind": "unused-local",
+    "file": "pyapp/main.py",
+    "symbol": "leftover"
+  },
+  {
+    "detector": "knip",
+    "kind": "unused-export",
+    "file": "src/utils/strings.ts",
+    "symbol": "forgotten"
+  },
+  {
+    "detector": "jscpd",
+    "kind": "clone",
+    "file": "luamod/clone_one.lua",
+    "symbol": null
+  },
+  {
+    "detector": "jscpd",
+    "kind": "clone",
+    "file": "pyapp/clone_one.py",
+    "symbol": null
+  },
+  {
+    "detector": "jscpd",
+    "kind": "clone",
+    "file": "src/clone-one.ts",
+    "symbol": null
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "luamod/big.lua",
+    "symbol": "M.big"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "src/big.ts",
+    "symbol": "big"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "pyapp/big.py",
+    "symbol": "big"
+  },
+  {
+    "detector": "filesize",
+    "kind": "long-file",
+    "file": "luamod/big.lua",
+    "symbol": null
+  },
+  {
+    "detector": "filesize",
+    "kind": "long-file",
+    "file": "pyapp/big.py",
+    "symbol": null
+  },
+  {
+    "detector": "filesize",
+    "kind": "long-file",
+    "file": "src/big.ts",
+    "symbol": null
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "luamod/clone_one.lua",
+    "symbol": "M.alpha"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "luamod/clone_two.lua",
+    "symbol": "M.beta"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "pyapp/clone_one.py",
+    "symbol": "alpha"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "pyapp/clone_two.py",
+    "symbol": "beta"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "src/clone-one.ts",
+    "symbol": "alpha"
+  },
+  {
+    "detector": "lizard",
+    "kind": "long-method",
+    "file": "src/clone-two.ts",
+    "symbol": "beta"
+  },
+  {
+    "detector": "junk",
+    "kind": "junk-drawer",
+    "file": "luamod/helpers",
+    "symbol": null
+  },
+  {
+    "detector": "junk",
+    "kind": "junk-drawer",
+    "file": "src/utils",
+    "symbol": null
+  },
+  {
+    "detector": "junk",
+    "kind": "junk-drawer",
+    "file": "pyapp/helpers",
+    "symbol": null
+  },
+  {
+    "detector": "depcruise",
+    "kind": "cycle",
+    "file": "src/cycle-a.ts",
+    "symbol": null
+  }
+]

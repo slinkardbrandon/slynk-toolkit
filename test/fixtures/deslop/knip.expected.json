@@ -1,0 +1,44 @@
+[
+  {
+    "id": "111f6a69c4d4",
+    "category": "dead",
+    "kind": "unused-file",
+    "lang": "ts",
+    "detector": "knip",
+    "file": "src/lonely.ts",
+    "line": null,
+    "symbol": null,
+    "lines": 0,
+    "related": [],
+    "confidence": "high",
+    "message": "file is never imported"
+  },
+  {
+    "id": "e7445b0caa34",
+    "category": "dead",
+    "kind": "unused-export",
+    "lang": "ts",
+    "detector": "knip",
+    "file": "src/utils/strings.ts",
+    "line": 5,
+    "symbol": "forgotten",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "unused export forgotten"
+  },
+  {
+    "id": "8ef298ffde2e",
+    "category": "dead",
+    "kind": "unused-export",
+    "lang": "ts",
+    "detector": "knip",
+    "file": "src/utils/dates.ts",
+    "line": 4,
+    "symbol": "Unused",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "unused type Unused"
+  }
+]

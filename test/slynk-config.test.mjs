@@ -7,6 +7,7 @@ import {
   parseSlynkYaml,
   readSpecConfig,
   readDriftConfig,
+  readDeslopConfig,
   ConfigError,
 } from "../skills/slynk-mjs-utils/spec-config.mjs";
 
@@ -176,4 +177,52 @@ describe("unified .slynk.yml config", () => {
     );
     expect(() => readDriftConfig(repo)).toThrow(ConfigError);
   });
+});
+
+describe("deslop: config", () => {
+  let repo;
+  beforeEach(() => {
+    repo = mkdtempSync(join(tmpdir(), "slynk-deslop-cfg-"));
+  });
+  afterEach(() => {
+    rmSync(repo, { recursive: true, force: true });
+  });
+
+  it("accepts a valid deslop: section and applies defaults for missing keys", () => {
+    writeFileSync(
+      join(repo, ".slynk.yml"),
+      'deslop:\n  method_lines: 30\n  exclude: [vendor/, "gen/**"]\n',
+    );
+    expect(readDeslopConfig(repo)).toEqual({
+      method_lines: 30,
+      file_floor: 400,
+      junk_min_files: 6,
+      pr_line_cap: 400,
+      exclude: ["vendor/", "gen/**"],
+    });
+  });
+
+  it("defaults every key when the section or file is absent", () => {
+    expect(readDeslopConfig(repo)).toEqual({
+      method_lines: 24,
+      file_floor: 400,
+      junk_min_files: 6,
+      pr_line_cap: 400,
+      exclude: [],
+    });
+  });
+
+  const invalid = {
+    "an unknown key": "  max_lines: 10\n",
+    "a non-integer method_lines": "  method_lines: 2.5\n",
+    "a zero file_floor": "  file_floor: 0\n",
+    "an exclude of ../x": "  exclude: [../x]\n",
+    "an absolute exclude": '  exclude: ["/etc"]\n',
+  };
+  for (const [name, body] of Object.entries(invalid)) {
+    it(`reports a config error for ${name}`, () => {
+      writeFileSync(join(repo, ".slynk.yml"), `deslop:\n${body}`);
+      expect(() => readDeslopConfig(repo)).toThrow(ConfigError);
+    });
+  }
 });

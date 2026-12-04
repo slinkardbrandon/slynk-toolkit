@@ -1,0 +1,44 @@
+[
+  {
+    "id": "a948c78a0084",
+    "category": "dead",
+    "kind": "unused-export",
+    "lang": "py",
+    "detector": "deadcode",
+    "file": "pyapp/helpers/text.py",
+    "line": 5,
+    "symbol": "forgotten",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "DC02 Function `forgotten` is never used"
+  },
+  {
+    "id": "223b15117385",
+    "category": "dead",
+    "kind": "unused-local",
+    "lang": "py",
+    "detector": "deadcode",
+    "file": "pyapp/main.py",
+    "line": 1,
+    "symbol": "os",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "DC07 Import `os` is never used"
+  },
+  {
+    "id": "b41c6166e0c5",
+    "category": "dead",
+    "kind": "unused-local",
+    "lang": "py",
+    "detector": "deadcode",
+    "file": "pyapp/main.py",
+    "line": 10,
+    "symbol": "leftover",
+    "lines": 1,
+    "related": [],
+    "confidence": "high",
+    "message": "DC01 Variable `leftover` is never used"
+  }
+]

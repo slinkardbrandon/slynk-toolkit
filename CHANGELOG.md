@@ -7,6 +7,11 @@ All notable changes to this project are documented here. Versions follow
 
 ### Added
 
+- **deslop** skill (`slynk-deslop`): audits a repo for AI slop (dead code, duplicates,
+  outlier-size files and methods, junk-drawer folders) across TS, Python, and Lua. Pinned
+  detectors from `registry.json` provision lazily into a toolkit tools dir; findings normalize
+  into one ranked audit file; the tl;dr and a `slynk-spec` seed come from the helper. Never
+  edits code. `--uninstall` removes the tools dir (guarded by an owner mark).
 - **drift** skill (`slynk-drift`): doc-drift detection driven by a `drift:` manifest in
   `.slynk.yml`. `drift-check.mjs` sweeps the full repo for fact drift (dead paths, removed
   package scripts, broken links/anchors, docs older than their sources) with a planted-stale

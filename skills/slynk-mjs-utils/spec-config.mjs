@@ -294,3 +294,39 @@ export function readDriftConfig(repoRoot) {
 
   return { label: drift.label || DEFAULT_DRIFT_LABEL, notify, docs };
 }
+
+// --- deslop: ---------------------------------------------------------------
+
+const DESLOP_INTS = { method_lines: 24, file_floor: 400, junk_min_files: 6, pr_line_cap: 400 };
+
+/**
+ * Validate a raw `deslop:` object (from `.slynk.yml` strings or a JSON file's
+ * numbers) into snake_case keys with defaults applied. Throws ConfigError on an
+ * unknown key, a non-positive-integer threshold, or a non-repo-relative exclude.
+ */
+export function normalizeDeslopConfig(raw = {}) {
+  const source = raw && typeof raw === "object" ? raw : {};
+  const config = { ...DESLOP_INTS, exclude: [] };
+  for (const [key, value] of Object.entries(source)) {
+    if (key === "exclude") {
+      config.exclude = asList(value);
+      for (const spec of config.exclude) {
+        if (spec === "") throw new ConfigError("deslop.exclude: empty pathspec");
+        assertRepoRelative(spec, "deslop.exclude");
+      }
+      continue;
+    }
+    if (!(key in DESLOP_INTS)) throw new ConfigError(`deslop: unknown key "${key}"`);
+    const text = String(value);
+    if (!/^\d+$/.test(text) || Number(text) < 1) {
+      throw new ConfigError(`deslop.${key}: "${text}" must be a positive integer`);
+    }
+    config[key] = Number(text);
+  }
+  return config;
+}
+
+// The `deslop:` section with defaults; defaults alone when absent.
+export function readDeslopConfig(repoRoot) {
+  return normalizeDeslopConfig(readSlynkConfig(repoRoot)?.deslop);
+}

@@ -1,0 +1,2 @@
+{"type":"Diagnostic","severity":"Warning","code":"unused_variable","message":"stale is assigned a value, but never used","primary_label":{"filename":"/repo/luamod/init.lua","span":{"start":217,"start_line":6,"start_column":6,"end":222,"end_line":6,"end_column":11},"message":""},"notes":[],"secondary_labels":[]}
+{"type":"Summary","errors":0,"warnings":1,"parse_errors":0}

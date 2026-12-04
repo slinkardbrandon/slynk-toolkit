@@ -1,0 +1,22 @@
+import { greet } from "./utils/strings";
+import { fmt } from "./utils/dates";
+import { start } from "./cycle-a";
+import { alpha } from "./clone-one";
+import { beta } from "./clone-two";
+import { big } from "./big";
+import "./pad/p01";
+import "./pad/p02";
+import "./pad/p03";
+import "./pad/p04";
+import "./pad/p05";
+import "./pad/p06";
+import "./pad/p07";
+import "./pad/p08";
+import "./pad/p09";
+import "./pad/p10";
+import "./pad/p11";
+import "./pad/p12";
+import "./pad/p13";
+import "./pad/p14";
+
+console.log(greet(fmt(1)), start(), alpha([1]), beta([2]), big(3));
