@@ -16,7 +16,7 @@ prefixes each so the name matches its dir).
 | [`spec`](skills/spec)               | Stress-tests a plan, explores the codebase, and emits a paste-ready resume prompt before non-trivial work                                                                                        |
 | [`handoff`](skills/handoff)         | Captures the session (code or planning) into a standalone doc and emits a paste-ready prompt that starts a fresh agent cold                                                                      |
 | [`create-pr`](skills/create-pr)     | Self-reviews a branch, runs the repo's real CI checks (derived from its config), and opens a PR (GitHub) or MR (GitLab) with a human-sounding description                                        |
-| [`spec-review`](skills/spec-review) | Judges whether a spec is buildable (a cold agent could implement it without guessing) and returns a PASS/BLOCKED verdict; `slynk-spec` fans it out as a gate                                     |
+| [`spec-review`](skills/spec-review) | Judges whether a spec is buildable (a cold agent could implement it without guessing) and returns a PASS/BLOCKED verdict; `slynk-spec` runs it as a gate                                         |
 | [`drift`](skills/drift)             | Detects doc drift: a deterministic checker for dead paths, scripts, links, and stale docs, plus LLM triage of the recent commit window; reports to one rolling tracking issue, never edits       |
 | [`deslop`](skills/deslop)           | Audits a repo for AI slop (dead code, duplicates, outlier-size files and methods, junk-drawer folders) with pinned detectors, then seeds `slynk-spec` with the groups you pick; never edits code |
 

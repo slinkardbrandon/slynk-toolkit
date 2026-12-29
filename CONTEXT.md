@@ -102,22 +102,23 @@ user dir.
 _Avoid_: calling it a "skill" -- it has no `SKILL.md` and never loads as one.
 
 **Buildability gate** (`/spec`):
-The QC step at `slynk-spec`'s tail: after writing the spec draft to disk, fan out reviewers over it
+The QC step at `slynk-spec`'s tail: after writing the spec draft to disk, hand it to one fresh reviewer
 and withhold the resume prompt until it passes (can a cold agent build this?). Hard for the agent,
-collapsible by an explicit user override -- mirrors brainstorm's gate.
+collapsible by an explicit user override -- mirrors brainstorm's gate. The agent fixes spec gaps and
+re-reviews on its own; only findings that need a user decision interrupt.
 _Avoid_: "spec approval" -- it judges artifact buildability, not whether the design fits intent.
 
 **Lens flavor** (`/spec-review`):
 An optional, open-ended emphasis passed to `slynk-spec-review` (security, cross-platform, design,
-...) that biases a single review pass on top of the baseline rubric. The caller assigns distinct
-flavors across fanned reviewers for perspective-diverse coverage.
+...) that biases a single review pass on top of the baseline rubric. For standalone
+use; `slynk-spec`'s gate passes none.
 _Avoid_: a fixed lens enum -- flavors derive from the work being reviewed.
 
 **Spec-review verdict** (`/spec-review`):
 `slynk-spec-review`'s structured return -- `PASS`/`BLOCKED` plus severity-grouped, lens-tagged
-findings. The contract a caller aggregates to gate. `slynk-spec-review` judges artifact quality;
+findings. The contract a caller gates on. `slynk-spec-review` judges artifact quality;
 the machine-local `review-spec` judges intent-fit -- different skills, do not conflate.
-_Avoid_: "spec review passed" as a single-reviewer claim -- a gate verdict aggregates several.
+_Avoid_: "spec approved" -- the verdict says the spec is buildable, not that the design is right.
 
 **Roundtrip** (grilling):
 One question message plus one user reply -- the unit `slynk-spec` and `slynk-brainstorm` pace

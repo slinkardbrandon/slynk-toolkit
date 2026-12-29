@@ -134,7 +134,7 @@ Never silent-edit the spec -- it's the user's artifact.
    cleared / new / still-open findings. Loop until PASS or the user stops.
 3. On no -> leave the spec untouched. The verdict stands as the record.
 
-When a caller (e.g. `slynk-spec`'s buildability gate) runs you as one fanned
+When a caller (e.g. `slynk-spec`'s buildability gate) runs you as its
 reviewer, skip the offer -- just return the verdict block. The caller owns the
 revise loop.
 

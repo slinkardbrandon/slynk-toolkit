@@ -534,25 +534,47 @@ in the report. The gate never silently disappears.
 #### Read the verdict
 
 - **BLOCKED iff the reviewer reported a blocking finding.** Otherwise PASS.
-- Group the findings: blockers first, one line each; nits last, shorter than
-  blockers, expanded on request. Tag any finding that came from one of the three
+- When you do show findings: blockers first, one line each; nits last, shorter
+  than blockers, expanded on request. Tag any finding that came from one of the three
   questions above (`[cold-build]`, `[test-intent]`, `[tdd-order]`) so the user
   sees which one raised it.
 
-#### Report + revise loop
+#### Revise loop
 
-Never silent-edit the spec -- it's the user's artifact.
+You wrote the spec, so closing its gaps is your job. Don't ask permission to
+revise or re-review. Sort every finding, nits included:
 
-> Reviewed the spec in a fresh context. BLOCKED -- 2 blocking, 3 nits:
-> [grouped findings]. Want me to revise the spec to clear the blockers, then
-> re-review?
+- **Spec gap** -- the fix follows from decisions already made, the code, or the
+  requirement: missing detail, wrong reference, contradiction with one right
+  answer, weak or vacuous test, bad ordering. Fix it on disk. When the code
+  can settle it, look it up.
+- **User decision** -- the fix would change something the user decided, change
+  scope, or pick between user-visible behaviors or architectures that nothing
+  settles. Severity doesn't matter: a blocker with one right answer is a gap.
 
-- **Revise** -> edit the on-disk spec, re-run the single reviewer on the
-  updated spec. From round 2, report only cleared / new / still-open findings.
-  Loop until PASS or the user overrides.
-- **Override** ("ship it anyway") -> proceed to 5c despite BLOCKED; note in the
-  handoff that the gate was overridden.
-- **PASS** -> proceed to 5c.
+Then loop:
+
+1. Fix all the spec gaps.
+2. Any user decisions -> ask only those, in Phase 2's question form (one per
+   message, with your recommendation), and apply the answers. None -> don't
+   stop.
+3. Verdict was BLOCKED -> re-run the single reviewer on the updated spec and
+   go back to sorting. Verdict was PASS -> done; nit fixes don't need another
+   review, but a changed decision does.
+
+**Stop and ask** if a blocker survives a fix, or the third review is still
+BLOCKED. Show what's still open and why it isn't converging.
+
+**Override** ("ship it anyway") is the user's call at any point: proceed to 5c
+and note in the handoff that the gate was overridden.
+
+On PASS, report once and continue to 5c in the same message:
+
+> Buildability: PASS after 2 reviews. Fixed in the spec: <one short line per
+> blocker cleared>. Plus 5 nits fixed.
+
+Name every fix that changed specified behavior, even when it was a gap. The
+user shouldn't need a diff to learn the spec moved.
 
 ### 5c -- Emit the resume prompt
 
