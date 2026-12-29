@@ -52,13 +52,17 @@ All notable changes to this project are documented here. Versions follow
   context. Adds three explicit questions in priority order: cold-build, test-intent, TDD-order.
   `slynk-spec-review` is unchanged and still takes an optional lens flavor for standalone use.
 
+- **spec** buildability gate fixes spec gaps and re-reviews without asking. It stops only for
+  findings that need a user decision, a blocker that survives a fix, or a third BLOCKED review.
+  Standalone `slynk-spec-review` still asks before editing.
+
 - `create-pr`: tighter PR descriptions. Notable Changes is opt-in (max 3 one-line
   bullets, omitted when nothing a reviewer could get burned by qualifies), the body
   budget is ~15 lines and binds sections a template or calling skill adds, notes
   sections drop FYIs, and test/coverage framing is banned everywhere including a Test
   plan section a template asks for.
 - `slynk-spec`: slimmer Phase 3 plan format (one-line items, ~40-line target) and terser
-  buildability-gate reports (blockers first, delta-only re-review rounds).
+  buildability-gate reports (blockers first, one summary on PASS).
 - `slynk-spec-review`: the tone rubric is now the Voice section's Artifacts block; voice findings
   are nits, contradictory duplication blocks.
 
